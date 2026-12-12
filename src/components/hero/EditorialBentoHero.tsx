@@ -1,8 +1,29 @@
 import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function EditorialBentoHero() {
   const benefits = ["High-contrast designs", "Original Pins by @surajit_unfiltered", "Raw concepts, made to stand out"];
+  const heroPins = [
+    {
+      title: "Apex Midnight GT",
+      label: "WALL ART · A4",
+      imageUrl: "https://i.pinimg.com/736x/91/6c/22/916c2274ab4d45cef8ae7712b94f7462.jpg",
+      className: "row-span-2",
+    },
+    {
+      title: "Raw Contrast Study 01",
+      label: "GRAPHIC ART · TEE",
+      imageUrl: "https://i.pinimg.com/736x/c8/c0/25/c8c02530ebb2f21782cea7ca5e190e86.jpg",
+      className: "",
+    },
+    {
+      title: "Streetwear Graphic I",
+      label: "GRAPHIC ART · TEE",
+      imageUrl: "https://i.pinimg.com/736x/07/5e/80/075e8041893a336e2a45bdeffc64c3e3.jpg",
+      className: "translate-x-2 sm:translate-x-4",
+    },
+  ];
 
   return (
     <section className="relative overflow-hidden px-3 pb-10 pt-5 sm:px-6 sm:pb-16 sm:pt-8">
@@ -29,23 +50,25 @@ export default function EditorialBentoHero() {
         </div>
 
         <div className="relative mx-auto grid h-[420px] w-full max-w-[680px] grid-cols-[1.05fr_.8fr] grid-rows-2 gap-3 sm:h-[520px] sm:gap-4">
-          <div className="relative row-span-2 flex flex-col justify-between overflow-hidden rounded-[26px] bg-[#111111] p-6 text-white shadow-[0_24px_60px_rgba(17,17,17,.16)] sm:rounded-[34px] sm:p-9">
-            <div className="pointer-events-none absolute -right-20 -top-16 h-64 w-64 rounded-full bg-[#E60023]/40 blur-[80px]" />
-            <span className="relative w-fit rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-white/75">ORIGINAL ART · @surajit_unfiltered</span>
-            <div className="relative">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.2em] text-[#ff435b]">MADE TO STAND OUT</p>
-              <h2 className="mt-3 text-5xl font-black leading-[.9] tracking-[-.07em] sm:text-7xl">RAW<br /><span className="font-geometric-italic font-normal text-[#ff435b]">concepts.</span></h2>
-              <p className="mt-5 max-w-xs text-xs leading-5 text-white/60 sm:text-sm">High-contrast ideas, created by designsbySURO.</p>
-            </div>
-          </div>
-          <div className="flex flex-col justify-end rounded-[24px] bg-[#f0ede8] p-4 sm:rounded-[30px] sm:p-6">
-            <span className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-zinc-500 sm:text-[10px]">NO COPIES</span>
-            <p className="mt-2 text-2xl font-black leading-none tracking-[-.06em] sm:text-4xl">HIGH<br />CONTRAST</p>
-          </div>
-          <div className="flex flex-col justify-between rounded-[24px] bg-[#E60023] p-4 text-white shadow-[0_16px_40px_rgba(17,17,17,.12)] sm:rounded-[30px] sm:p-6">
-            <span className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-white/70 sm:text-[10px]">THE GOOD STUFF</span>
-            <p className="text-2xl font-black leading-none tracking-[-.06em] sm:text-4xl">NOT YOUR<br />AVERAGE<br />FEED.</p>
-          </div>
+          {heroPins.map((pin, index) => (
+            <Link
+              key={pin.title}
+              href="#original-pins"
+              className={`group relative overflow-hidden rounded-[24px] bg-[#e8e4d8] shadow-[0_16px_40px_rgba(17,17,17,.12)] sm:rounded-[30px] ${pin.className}`}
+            >
+              <Image
+                src={pin.imageUrl}
+                alt={pin.title}
+                fill
+                unoptimized
+                loading={index === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 768px) 55vw, 35vw"
+                className="object-cover transition duration-700 group-hover:scale-[1.05]"
+              />
+              <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[9px] font-bold tracking-wide backdrop-blur sm:left-3 sm:top-3 sm:text-[10px]">{pin.label}</span>
+              <span className="absolute inset-x-2 bottom-2 rounded-xl bg-white/95 px-3 py-2 text-[11px] font-extrabold tracking-[-.025em] shadow-lg backdrop-blur sm:inset-x-3 sm:bottom-3 sm:text-xs">{pin.title}</span>
+            </Link>
+          ))}
           <span className="absolute -bottom-4 right-[42%] hidden -rotate-6 rounded-full bg-[#E60023] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white shadow-lg sm:block">made to stand out</span>
         </div>
       </div>
