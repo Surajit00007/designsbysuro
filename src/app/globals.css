@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-black.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("/fonts/dm-serif-display.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("/fonts/dm-serif-display-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-bold-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
+  --muted: #6b6b6b;
+  --accent: #e60023;
+  --font-inter: Archivo, "Trebuchet MS", Arial, sans-serif;
+  --font-space-grotesk: "Instrument Sans", Archivo, "Trebuchet MS", sans-serif;
+  --font-jetbrains-mono: "Space Mono", "Cascadia Mono", Consolas, monospace;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-serif-bold-italic: "Playfair Display", Georgia, serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-space-grotesk), Archivo, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+  font-style: normal;
+  letter-spacing: -0.04em;
+}
+
+.font-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+
+.font-serif-bold-italic {
+  font-family: var(--font-serif-bold-italic);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.font-geometric-italic {
+  font-family: "Instrument Sans", Archivo, sans-serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+::selection {
+  background: #e60023;
+  color: #fff;
+}
+
+.glass-nav {
+  background: rgb(255 255 255 / 84%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.masonry-item {
+  break-inside: avoid;
+}
+
+.benefits-filmstrip {
+  position: relative;
+  background: #111111;
+}
+
+.benefits-filmstrip::before,
+.benefits-filmstrip::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 9px,
+    rgb(255 255 255 / 88%) 9px 16px,
+    transparent 16px 28px
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.benefits-filmstrip::before {
+  top: 3px;
+}
+
+.benefits-filmstrip::after {
+  bottom: 3px;
+}
+
+@keyframes benefits-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.benefits-marquee-track {
+  animation: benefits-marquee 28s linear infinite;
+}
+
+.benefits-marquee-static {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .benefits-marquee-track {
+    display: none;
+  }
+
+  .benefits-marquee-static {
+    display: block;
+  }
 }

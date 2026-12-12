@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Designs By Suro
 
-## Getting Started
+Next.js storefront and admin app for Designs By Suro. It uses the App Router,
+server-rendered pages, API routes, and Prisma with PostgreSQL.
 
-First, run the development server:
+## Local development
+
+1. Copy `.env.example` to `.env.local` and set the values for the services you
+   use.
+2. Install dependencies and start the dev server:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Netlify
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Connect this repository to Netlify and deploy the `master` branch. Netlify
+detects Next.js and configures its Next.js runtime for the app's server-rendered
+pages and API routes. The included `netlify.toml` sets the build command and
+Node.js version; do not enable static export.
 
-## Learn More
+Configure these environment variables in the Netlify site settings before
+deploying:
 
-To learn more about Next.js, take a look at the following resources:
+- `DATABASE_URL`: connection string for a hosted PostgreSQL database.
+- `NEXTAUTH_SECRET`: a strong, unique secret for Auth.js sessions.
+- `NEXTAUTH_URL`: the deployed site's canonical HTTPS URL.
+- `ADMIN_EMAILS`: comma-separated email addresses allowed into the admin area.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The database schema is in `prisma/schema.prisma`. For a new database, apply it
+with `npx prisma db push` using the production `DATABASE_URL` before using
+database-backed features. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` if
+Google sign-in is enabled.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Other integrations are optional and can be configured as needed: `UPSTASH_*`
+for Redis rate limiting, `R2_*` for Cloudflare R2 storage,
+`RAZORPAY_*` for payments, `WHATSAPP_*` for WhatsApp messaging, and
+`PINTEREST_ACCESS_TOKEN` for Pinterest sync. See `.env.example` for the
+complete list. Never commit `.env` or `.env.local`; add secrets only through
+Netlify's environment variable settings.
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+npm run lint
+npm run build
+```
