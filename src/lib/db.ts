@@ -46,6 +46,7 @@ export type ProductWithVariants = ProductRow & { variants: ProductVariantRow[] }
 export type VariantWithProduct = ProductVariantRow & {
   productTitle: string;
   productType: CatalogProductType;
+  productIsActive: boolean;
 };
 
 export type OrderRow = {
@@ -55,8 +56,11 @@ export type OrderRow = {
   customerName: string;
   customerPhone: string;
   shippingAddress: unknown;
-  channel: "WHATSAPP_MANUAL" | "ONLINE_RAZORPAY";
+  channel: "WHATSAPP_MANUAL" | "ONLINE_RAZORPAY" | "DIRECT_UPI";
   status: "PENDING" | "PAID" | "PRINTING" | "PACKED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
+  paymentStatus: "PENDING_PAYMENT" | "AWAITING_VERIFICATION" | "VERIFIED" | "REJECTED";
+  paymentReference: string | null;
+  paymentVerifiedAt: string | null;
   subtotalPaise: number;
   shippingPaise: number;
   totalPaise: number;
@@ -163,7 +167,8 @@ export async function getVariantsWithProducts(ids: string[]): Promise<VariantWit
   if (ids.length === 0) return [];
   const placeholders = ids.map((_, index) => `$${index + 1}`).join(", ");
   return query<VariantWithProduct>(
-    `SELECT v.*, p."title" AS "productTitle", p."productType" AS "productType"
+    `SELECT v.*, p."title" AS "productTitle", p."productType" AS "productType",
+      p."isActive" AS "productIsActive"
     FROM "ProductVariant" v
     JOIN "Product" p ON p."id" = v."productId"
     WHERE v."id" IN (${placeholders})`,
@@ -237,7 +242,10 @@ export async function createProductWithVariants(input: {
 export type NewOrder = Pick<OrderRow,
   "orderNumber" | "customerName" | "customerPhone" | "shippingAddress" | "channel" |
   "status" | "subtotalPaise" | "shippingPaise" | "totalPaise"
->;
+> & {
+  paymentStatus?: OrderRow["paymentStatus"];
+  paymentConfirmationTokenHash?: string | null;
+};
 
 export type NewOrderItem = {
   productId: string | null;
@@ -295,12 +303,14 @@ export async function createOrderWithItems(order: NewOrder, items: NewOrderItem[
     tx.query(
       `INSERT INTO "Order" (
         "id", "orderNumber", "customerName", "customerPhone", "shippingAddress",
-        "channel", "status", "subtotalPaise", "shippingPaise", "totalPaise"
-      ) VALUES ($1, $2, $3, $4, $5::jsonb, $6::"OrderChannel", $7::"OrderStatus", $8, $9, $10)`,
+        "channel", "status", "subtotalPaise", "shippingPaise", "totalPaise",
+        "paymentStatus", "paymentConfirmationTokenHash"
+      ) VALUES ($1, $2, $3, $4, $5::jsonb, $6::"OrderChannel", $7::"OrderStatus", $8, $9, $10, $11, $12)`,
       [
         orderId, order.orderNumber, order.customerName, order.customerPhone,
         JSON.stringify(order.shippingAddress), order.channel, order.status,
         order.subtotalPaise, order.shippingPaise, order.totalPaise,
+        order.paymentStatus ?? "PENDING_PAYMENT", order.paymentConfirmationTokenHash ?? null,
       ],
     ),
     tx.query(itemInsert, params),

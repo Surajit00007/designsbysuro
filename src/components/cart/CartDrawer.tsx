@@ -143,7 +143,13 @@ export default function CartDrawer() {
               <div className="flex justify-between text-sm"><span>Subtotal</span><span className="font-mono">{formatInr(totals.subtotalPaise)}</span></div>
               <div className="mt-2 flex justify-between text-sm"><span>Shipping</span><span className="font-mono">{formatInr(totals.shippingPaise)}</span></div>
               <div className="mt-4 flex justify-between font-bold"><span>Total</span><span className="font-mono">{formatInr(totals.totalPaise)}</span></div>
-              <button onClick={() => router.push("/track")} className="mt-5 h-12 w-full rounded-full bg-[#111111] text-sm font-bold text-white">Continue</button>
+              <button
+                onClick={() => { setOpen(false); router.push("/checkout"); }}
+                disabled={lines.length === 0}
+                className="mt-5 h-12 w-full rounded-full bg-[#111111] text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Continue to checkout
+              </button>
             </div>
           </aside>
         </div>

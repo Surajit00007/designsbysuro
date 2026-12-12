@@ -26,7 +26,7 @@ const terms = [
   },
   {
     title: "Issues, returns & refunds",
-    body: "If an item arrives damaged or incorrect, contact the store with your order number and clear photos as soon as possible. The store will review the issue and explain the available resolution. Return or refund eligibility depends on the circumstances and applicable law; do not assume an order is eligible until the store confirms it.",
+    body: "Orders are prepaid; cash on delivery is not available. Refunds are not offered for change of mind. This policy does not limit any rights or remedies available under applicable law, including where an item arrives damaged or incorrect. Contact the store with your order number and clear photos as soon as possible so the issue can be reviewed.",
   },
   {
     title: "Artwork & use",

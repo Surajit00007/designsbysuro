@@ -10,6 +10,7 @@ const enumStatements = [
   `DO $$ BEGIN CREATE TYPE "ProductType" AS ENUM ('WALL_POSTER', 'GRAPHIC_TEE', 'BOTH'); EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
   `DO $$ BEGIN CREATE TYPE "ProductFormat" AS ENUM ('WALL_POSTER', 'GRAPHIC_TEE'); EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
   `DO $$ BEGIN CREATE TYPE "OrderChannel" AS ENUM ('WHATSAPP_MANUAL', 'ONLINE_RAZORPAY'); EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
+  `DO $$ BEGIN ALTER TYPE "OrderChannel" ADD VALUE IF NOT EXISTS 'DIRECT_UPI'; EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
   `DO $$ BEGIN CREATE TYPE "OrderStatus" AS ENUM ('PENDING', 'PAID', 'PRINTING', 'PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED'); EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
 ];
 
@@ -67,6 +68,10 @@ const tableStatements = [
     "totalPaise" integer NOT NULL,
     "razorpayOrderId" text UNIQUE,
     "razorpayPaymentId" text,
+    "paymentStatus" text NOT NULL DEFAULT 'PENDING_PAYMENT',
+    "paymentReference" text,
+    "paymentConfirmationTokenHash" text,
+    "paymentVerifiedAt" timestamptz,
     "awbTrackingCode" text,
     "courierName" text,
     "createdAt" timestamptz NOT NULL DEFAULT now(),
@@ -92,6 +97,12 @@ const tableStatements = [
     "flatShippingFee" integer NOT NULL DEFAULT 5900,
     "updatedAt" timestamptz NOT NULL DEFAULT now()
   )`,
+  `ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "paymentStatus" text NOT NULL DEFAULT 'PENDING_PAYMENT'`,
+  `ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "paymentReference" text`,
+  `ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "paymentConfirmationTokenHash" text`,
+  `ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "paymentVerifiedAt" timestamptz`,
+  `DO $$ BEGIN ALTER TABLE "Order" ADD CONSTRAINT "Order_paymentStatus_check" CHECK ("paymentStatus" IN ('PENDING_PAYMENT', 'AWAITING_VERIFICATION', 'VERIFIED', 'REJECTED')); EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Order_paymentReference_key" ON "Order" ("paymentReference") WHERE "paymentReference" IS NOT NULL`,
   `CREATE INDEX IF NOT EXISTS "Product_productType_isActive_idx" ON "Product" ("productType", "isActive")`,
   `CREATE INDEX IF NOT EXISTS "ProductVariant_productId_idx" ON "ProductVariant" ("productId")`,
   `CREATE INDEX IF NOT EXISTS "Order_orderNumber_customerPhone_idx" ON "Order" ("orderNumber", "customerPhone")`,

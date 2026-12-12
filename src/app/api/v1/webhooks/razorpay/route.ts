@@ -21,7 +21,8 @@ export async function POST(request: NextRequest) {
   const paidOrders = await query<{ customerPhone: string }>(
     `WITH paid AS (
       UPDATE "Order"
-      SET "status" = 'PAID', "razorpayPaymentId" = $2, "updatedAt" = now()
+      SET "status" = 'PAID', "paymentStatus" = 'VERIFIED', "paymentVerifiedAt" = now(),
+          "razorpayPaymentId" = $2, "updatedAt" = now()
       WHERE "razorpayOrderId" = $1 AND "status" <> 'PAID'
       RETURNING "id", "customerPhone"
     ), stock_updates AS (
