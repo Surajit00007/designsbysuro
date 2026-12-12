@@ -1,13 +1,8 @@
-import Image from "next/image";
 import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { catalog } from "@/lib/catalog";
 
 export default function EditorialBentoHero() {
-  const poster = catalog[0];
-  const tee = catalog[6];
-  const teeAlt = catalog[12];
-  const benefits = ["A4 posters from ₹99", "240 GSM tees from ₹799", "Free Pan India shipping ₹499+"];
+  const benefits = ["High-contrast designs", "Original Pins by @surajit_unfiltered", "Raw concepts, made to stand out"];
 
   return (
     <section className="relative overflow-hidden px-3 pb-10 pt-5 sm:px-6 sm:pb-16 sm:pt-8">
@@ -24,7 +19,7 @@ export default function EditorialBentoHero() {
             High-contrast art for your walls. Graphic energy for your everyday fits. Pick the one that feels like you.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="#the-feed" className="inline-flex h-12 items-center gap-3 rounded-full bg-[#E60023] px-6 text-sm font-bold text-white shadow-[0_10px_24px_rgba(230,0,35,.2)] transition hover:-translate-y-0.5 hover:bg-[#AD081B]">
+            <Link href="#original-pins" className="inline-flex h-12 items-center gap-3 rounded-full bg-[#E60023] px-6 text-sm font-bold text-white shadow-[0_10px_24px_rgba(230,0,35,.2)] transition hover:-translate-y-0.5 hover:bg-[#AD081B]">
               Explore the collection <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="#how-to-order" className="inline-flex h-12 items-center gap-2 rounded-full border border-black/15 bg-white/70 px-5 text-sm font-bold transition hover:bg-white">
@@ -34,21 +29,23 @@ export default function EditorialBentoHero() {
         </div>
 
         <div className="relative mx-auto grid h-[420px] w-full max-w-[680px] grid-cols-[1.05fr_.8fr] grid-rows-2 gap-3 sm:h-[520px] sm:gap-4">
-          <Link href="/?type=WALL_POSTER#the-feed" className="group relative row-span-2 overflow-hidden rounded-[26px] bg-[#e8e4d8] shadow-[0_24px_60px_rgba(17,17,17,.16)] sm:rounded-[34px]">
-            <Image src={poster.imageUrl} alt={poster.title} fill unoptimized loading="eager" sizes="(max-width: 768px) 55vw, 35vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" />
-            <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold shadow-sm backdrop-blur sm:left-4 sm:top-4 sm:text-xs">WALL ART · A4</span>
-            <span className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-2xl bg-white/95 p-3 shadow-lg backdrop-blur sm:inset-x-4 sm:bottom-4 sm:p-4">
-              <span><b className="block text-xs sm:text-sm">{poster.title}</b><small className="mt-1 block font-mono text-[10px] text-zinc-500">GLOSSY ₹99 · FRAMED ₹180</small></span>
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#E60023] text-white"><ArrowRight className="h-4 w-4" /></span>
-            </span>
-          </Link>
-          {[tee, teeAlt].map((product, index) => (
-            <Link key={product.id} href="/?type=GRAPHIC_TEE#the-feed" className={`group relative overflow-hidden rounded-[24px] bg-zinc-200 shadow-[0_16px_40px_rgba(17,17,17,.12)] sm:rounded-[30px] ${index === 1 ? "translate-x-2 sm:translate-x-4" : ""}`}>
-              <Image src={product.imageUrl} alt={product.title} fill unoptimized sizes="(max-width: 768px) 42vw, 25vw" className="object-cover transition duration-700 group-hover:scale-[1.06]" />
-              <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold backdrop-blur sm:left-3 sm:top-3 sm:text-[10px]">GRAPHIC ART · TEE</span>
-              <span className="absolute inset-x-2 bottom-2 rounded-xl bg-[#111111]/90 px-3 py-2 text-[11px] font-bold text-white backdrop-blur sm:inset-x-3 sm:bottom-3 sm:text-xs">{product.title}<span className="float-right text-[#ff435b]">₹799+</span></span>
-            </Link>
-          ))}
+          <div className="relative row-span-2 flex flex-col justify-between overflow-hidden rounded-[26px] bg-[#111111] p-6 text-white shadow-[0_24px_60px_rgba(17,17,17,.16)] sm:rounded-[34px] sm:p-9">
+            <div className="pointer-events-none absolute -right-20 -top-16 h-64 w-64 rounded-full bg-[#E60023]/40 blur-[80px]" />
+            <span className="relative w-fit rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-white/75">ORIGINAL ART · @surajit_unfiltered</span>
+            <div className="relative">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[.2em] text-[#ff435b]">MADE TO STAND OUT</p>
+              <h2 className="mt-3 text-5xl font-black leading-[.9] tracking-[-.07em] sm:text-7xl">RAW<br /><span className="font-geometric-italic font-normal text-[#ff435b]">concepts.</span></h2>
+              <p className="mt-5 max-w-xs text-xs leading-5 text-white/60 sm:text-sm">High-contrast ideas, created by designsbySURO.</p>
+            </div>
+          </div>
+          <div className="flex flex-col justify-end rounded-[24px] bg-[#f0ede8] p-4 sm:rounded-[30px] sm:p-6">
+            <span className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-zinc-500 sm:text-[10px]">NO COPIES</span>
+            <p className="mt-2 text-2xl font-black leading-none tracking-[-.06em] sm:text-4xl">HIGH<br />CONTRAST</p>
+          </div>
+          <div className="flex flex-col justify-between rounded-[24px] bg-[#E60023] p-4 text-white shadow-[0_16px_40px_rgba(17,17,17,.12)] sm:rounded-[30px] sm:p-6">
+            <span className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-white/70 sm:text-[10px]">THE GOOD STUFF</span>
+            <p className="text-2xl font-black leading-none tracking-[-.06em] sm:text-4xl">NOT YOUR<br />AVERAGE<br />FEED.</p>
+          </div>
           <span className="absolute -bottom-4 right-[42%] hidden -rotate-6 rounded-full bg-[#E60023] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white shadow-lg sm:block">made to stand out</span>
         </div>
       </div>

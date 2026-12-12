@@ -3,32 +3,41 @@ import { ArrowUpRight } from "lucide-react";
 import { getPinterestCreatedPins } from "@/lib/pinterest";
 import { env } from "@/lib/env";
 
+function PinterestProfileLink({ message }: { message: string }) {
+  return (
+    <section id="original-pins" className="bg-white px-4 py-14 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-[1320px] rounded-3xl border border-black/[.06] bg-[#f8f7f5] p-7 sm:p-10">
+        <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[.2em] text-[#E60023]">FROM THE STUDIO</p>
+        <h2 className="text-4xl font-black tracking-[-.065em] sm:text-6xl">Original <span className="text-zinc-400">Pins.</span></h2>
+        <p className="mt-3 text-sm text-zinc-500 sm:text-base">{message}</p>
+        <a className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#E60023] hover:underline" href="https://www.pinterest.com/surajit_unfiltered/" target="_blank" rel="noopener noreferrer">
+          Visit @surajit_unfiltered on Pinterest <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export default async function PinterestCreatedFeed() {
   const token = env.PINTEREST_ACCESS_TOKEN;
-  if (!token) return null;
+  if (!token) {
+    return <PinterestProfileLink message="Explore original high-contrast designs and raw concepts on Pinterest." />;
+  }
 
   let pins;
   try {
     pins = await getPinterestCreatedPins(token);
   } catch (error) {
     console.error("Unable to load original Pinterest Pins", error);
-    return (
-      <section className="bg-white px-4 py-14 sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-[1320px] rounded-3xl border border-[#E60023]/15 bg-[#fff7f8] p-6 text-sm text-zinc-600">
-          Pinterest Pins are temporarily unavailable. Visit{" "}
-          <a className="font-bold text-[#E60023] underline" href="https://www.pinterest.com/surajit_unfiltered/" target="_blank" rel="noopener noreferrer">
-            @surajit_unfiltered
-          </a>
-          .
-        </div>
-      </section>
-    );
+    return <PinterestProfileLink message="The Pins feed is temporarily unavailable. Visit Pinterest to see the original designs." />;
   }
 
-  if (!pins.length) return null;
+  if (!pins.length) {
+    return <PinterestProfileLink message="Browse the Pinterest profile for original Pins." />;
+  }
 
   return (
-    <section className="bg-white px-4 py-14 sm:px-6 sm:py-20">
+    <section id="original-pins" className="bg-white px-4 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>

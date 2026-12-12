@@ -41,7 +41,14 @@ export default function MasonryFeed({ products, initialFilter = "All" }: { produ
         {visible.length ? (
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">{visible.map((product) => <PinCard key={product.id} product={product} onOpen={setSelected} />)}</div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-black/15 bg-white px-6 py-16 text-center"><p className="text-sm font-bold">No designs found just yet.</p><button onClick={() => { setQuery(""); setFilter("All"); }} className="mt-3 text-xs font-bold text-[#E60023] underline underline-offset-4">Clear filters</button></div>
+          <div className="rounded-3xl border border-dashed border-black/15 bg-white px-6 py-16 text-center">
+            <p className="text-sm font-bold">{products.length ? "No designs match your search." : "No Pinterest-linked shop items are available yet."}</p>
+            {products.length ? (
+              <button onClick={() => { setQuery(""); setFilter("All"); }} className="mt-3 text-xs font-bold text-[#E60023] underline underline-offset-4">Clear filters</button>
+            ) : (
+              <a href="#original-pins" className="mt-3 inline-block text-xs font-bold text-[#E60023] underline underline-offset-4">Browse original Pins</a>
+            )}
+          </div>
         )}
       </div>
       {selected && <ProductCustomizerModal product={selected} onClose={() => setSelected(null)} />}

@@ -4,7 +4,7 @@ import MasonryFeed from "@/components/feed/MasonryFeed";
 import PinterestCreatedFeed from "@/components/feed/PinterestCreatedFeed";
 import CartDrawer from "@/components/cart/CartDrawer";
 import SiteFooter from "@/components/footer/SiteFooter";
-import { catalog } from "@/lib/catalog";
+import type { CatalogProduct } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
 
 export const revalidate = 60;
@@ -16,16 +16,18 @@ export default async function StorefrontPage({ searchParams }: { searchParams: P
     : type === "GRAPHIC_TEE"
       ? "Graphic Art (T-Shirts)"
       : "All";
-  let products = catalog;
+  let products: CatalogProduct[] = [];
   try {
     const dbProducts = await prisma.product.findMany({
-      where: { isActive: true },
+      where: { isActive: true, pinterestPinId: { not: null } },
       include: { variants: true },
       orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
       take: 24,
     });
-    if (dbProducts.length) products = dbProducts as typeof catalog;
-  } catch {}
+    products = dbProducts as CatalogProduct[];
+  } catch (error) {
+    console.error("Unable to load Pinterest-linked store products", error);
+  }
 
   return (
     <>
