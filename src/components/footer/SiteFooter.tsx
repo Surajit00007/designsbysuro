@@ -32,6 +32,7 @@ export default function SiteFooter() {
             <nav className="mt-5 flex flex-col items-start gap-3 text-sm text-white/65">
               <Link className="transition hover:text-white" href="/about">About us</Link>
               <Link className="transition hover:text-white" href="/terms">Terms & conditions</Link>
+              <Link className="transition hover:text-white" href="/privacy-policy">Privacy policy</Link>
               <Link className="transition hover:text-white" href="/track">Track an order</Link>
               <a className="transition hover:text-white" href="https://www.pinterest.com/surajit_unfiltered/" target="_blank" rel="noreferrer">Pinterest <ArrowUpRight className="ml-1 inline h-3 w-3" /></a>
             </nav>
