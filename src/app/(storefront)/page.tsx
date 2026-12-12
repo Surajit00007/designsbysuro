@@ -1,6 +1,7 @@
 import StickyNavbar from "@/components/navbar/StickyNavbar";
 import EditorialBentoHero from "@/components/hero/EditorialBentoHero";
 import MasonryFeed from "@/components/feed/MasonryFeed";
+import PinterestCreatedFeed from "@/components/feed/PinterestCreatedFeed";
 import CartDrawer from "@/components/cart/CartDrawer";
 import SiteFooter from "@/components/footer/SiteFooter";
 import { catalog } from "@/lib/catalog";
@@ -32,6 +33,7 @@ export default async function StorefrontPage({ searchParams }: { searchParams: P
       <main>
         <EditorialBentoHero />
         <MasonryFeed products={products} initialFilter={initialFilter} />
+        <PinterestCreatedFeed />
         <section id="how-to-order" className="scroll-mt-32 bg-white px-4 py-14 sm:px-6 sm:py-20">
           <div id="how-it-works" className="mx-auto max-w-[1320px]">
             <div className="mb-9 max-w-2xl">

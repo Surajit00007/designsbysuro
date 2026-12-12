@@ -39,9 +39,16 @@ Google sign-in is enabled.
 Other integrations are optional and can be configured as needed: `UPSTASH_*`
 for Redis rate limiting, `R2_*` for Cloudflare R2 storage,
 `RAZORPAY_*` for payments, `WHATSAPP_*` for WhatsApp messaging, and
-`PINTEREST_ACCESS_TOKEN` for Pinterest sync. See `.env.example` for the
+`PINTEREST_ACCESS_TOKEN` for the Pinterest Pins feed. See `.env.example` for the
 complete list. Never commit `.env` or `.env.local`; add secrets only through
 Netlify's environment variable settings.
+
+The storefront Pinterest feed reads public boards for `surajit_unfiltered` and
+displays only Pins owned by that account that are not saved from another Pin.
+Set `PINTEREST_ACCESS_TOKEN` to a valid OAuth access token with
+`user_accounts:read`, `boards:read`, and `pins:read` scopes in Netlify. The
+token must belong to `surajit_unfiltered`; the feed stays hidden until a token
+is configured.
 
 ## Checks
 

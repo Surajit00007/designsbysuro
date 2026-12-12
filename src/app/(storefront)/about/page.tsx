@@ -30,7 +30,7 @@ export default function AboutPage() {
               <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E60023]">WHERE TO FIND US</p>
               <h2 className="mt-4 text-2xl font-black tracking-[-.05em]">Follow the inspiration.</h2>
               <div className="mt-4 flex flex-wrap gap-3">
-                <a href="https://in.pinterest.com/surajit_007/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#f3f2f0] px-4 py-2.5 text-xs font-bold hover:bg-[#e9e7e4]">Pinterest <ArrowUpRight className="h-3.5 w-3.5" /></a>
+                <a href="https://www.pinterest.com/surajit_unfiltered/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#f3f2f0] px-4 py-2.5 text-xs font-bold hover:bg-[#e9e7e4]">Pinterest <ArrowUpRight className="h-3.5 w-3.5" /></a>
                 <a href="https://instagram.com/surajit_unfiltered" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#f3f2f0] px-4 py-2.5 text-xs font-bold hover:bg-[#e9e7e4]">Instagram <ArrowUpRight className="h-3.5 w-3.5" /></a>
               </div>
             </article>
