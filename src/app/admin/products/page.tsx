@@ -16,6 +16,7 @@ export default function AdminProductsPage() {
         description: form.get("description"),
         productType: form.get("productType"),
         imageUrl: form.get("imageUrl"),
+        pinterestPinId: String(form.get("pinterestPinId") ?? "").trim() || undefined,
         isActive: true,
       }),
     });
@@ -29,7 +30,8 @@ export default function AdminProductsPage() {
         <input name="title" required placeholder="Title" className="h-11 w-full rounded-lg border px-3" />
         <textarea name="description" required placeholder="Description" className="min-h-24 w-full rounded-lg border px-3 py-2" />
         <input name="imageUrl" required type="url" placeholder="https://cdn..." className="h-11 w-full rounded-lg border px-3" />
-        <select name="productType" className="h-11 w-full rounded-lg border px-3"><option value="WALL_POSTER">Wall Poster</option><option value="GRAPHIC_TEE">Graphic Tee</option></select>
+        <input name="pinterestPinId" inputMode="numeric" placeholder="Pinterest Pin ID (optional)" className="h-11 w-full rounded-lg border px-3" />
+        <select name="productType" className="h-11 w-full rounded-lg border px-3"><option value="WALL_POSTER">Wall Poster</option><option value="GRAPHIC_TEE">Graphic Tee</option><option value="BOTH">Poster or tee</option></select>
         <button className="h-11 w-full rounded-full bg-[#111111] text-sm font-bold text-white">Create product</button>
       </form>
       {message && <p className="mt-4 text-sm">{message}</p>}

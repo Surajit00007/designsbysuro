@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { query, type OrderRow } from "@/lib/db";
 import { sendWhatsAppTemplate } from "@/lib/whatsapp";
 
 export async function POST(request: NextRequest) {
@@ -8,11 +8,15 @@ export async function POST(request: NextRequest) {
   const status = body.shipment_status?.toLowerCase() === "delivered" ? "DELIVERED"
     : body.shipment_status?.toLowerCase().includes("shipped") ? "SHIPPED"
     : "PACKED";
-  await prisma.order.updateMany({
-    where: { awbTrackingCode: body.awb },
-    data: { status, courierName: body.courier_name },
-  });
-  const order = await prisma.order.findFirst({ where: { awbTrackingCode: body.awb } });
+  const [order] = await query<Pick<OrderRow, "customerPhone" | "orderNumber" | "awbTrackingCode">>(
+    `UPDATE "Order"
+    SET "status" = $1::"OrderStatus",
+        "courierName" = COALESCE($2, "courierName"),
+        "updatedAt" = now()
+    WHERE "awbTrackingCode" = $3
+    RETURNING "customerPhone", "orderNumber", "awbTrackingCode"`,
+    [status, body.courier_name ?? null, body.awb],
+  );
   if (order) await sendWhatsAppTemplate(order.customerPhone, "order_shipped", [order.orderNumber, body.awb ?? ""]);
   return NextResponse.json({ received: true });
 }

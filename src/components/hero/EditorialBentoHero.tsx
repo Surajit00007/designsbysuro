@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { posterOnlyPins } from "@/lib/manual-pinterest-pins";
 
 export default function EditorialBentoHero() {
   const benefits = ["High-contrast designs", "Original Pins by @surajit_unfiltered", "Raw concepts, made to stand out"];
@@ -11,18 +12,12 @@ export default function EditorialBentoHero() {
       imageUrl: "https://i.pinimg.com/736x/91/6c/22/916c2274ab4d45cef8ae7712b94f7462.jpg",
       className: "row-span-2",
     },
-    {
-      title: "Raw Contrast Study 01",
-      label: "GRAPHIC ART · TEE",
-      imageUrl: "https://i.pinimg.com/736x/c8/c0/25/c8c02530ebb2f21782cea7ca5e190e86.jpg",
-      className: "",
-    },
-    {
-      title: "Streetwear Graphic I",
-      label: "GRAPHIC ART · TEE",
-      imageUrl: "https://i.pinimg.com/736x/07/5e/80/075e8041893a336e2a45bdeffc64c3e3.jpg",
-      className: "translate-x-2 sm:translate-x-4",
-    },
+    ...posterOnlyPins.map((pin, index) => ({
+      title: pin.title,
+      label: "POSTER · A4",
+      imageUrl: pin.imageUrl,
+      className: index === 0 ? "" : "translate-x-2 sm:translate-x-4",
+    })),
   ];
 
   return (

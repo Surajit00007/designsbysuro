@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { catalog } from "@/lib/catalog";
-import { prisma } from "@/lib/prisma";
+import { getProductBySlug } from "@/lib/db";
 import StickyNavbar from "@/components/navbar/StickyNavbar";
 import SiteFooter from "@/components/footer/SiteFooter";
 import CartDrawer from "@/components/cart/CartDrawer";
@@ -11,9 +11,11 @@ export const revalidate = 60;
 
 async function getProduct(slug: string) {
   try {
-    const product = await prisma.product.findUnique({ where: { slug, isActive: true }, include: { variants: true } });
-    if (product) return product as typeof catalog[number];
-  } catch {}
+    const product = await getProductBySlug(slug);
+    if (product) return product;
+  } catch (error) {
+    console.error("Unable to load product from Neon", error);
+  }
   return catalog.find((product) => product.slug === slug) ?? null;
 }
 

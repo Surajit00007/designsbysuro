@@ -1,55 +1,9 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { getPinterestCreatedPins } from "@/lib/pinterest";
 import { env } from "@/lib/env";
-
-const manualPinGroups = [
-  {
-    title: "Poster + tees",
-    pins: [
-      {
-        title: "Dodge Challenger Hellcat",
-        imageUrl: "https://i.pinimg.com/736x/28/61/b4/2861b4e1cbe4261a08f0baf4f0b0aaf2.jpg",
-        href: "https://pin.it/59wDzU8t4",
-      },
-      {
-        title: "Porsche poster",
-        imageUrl: "https://i.pinimg.com/736x/ce/88/26/ce88263b3203373a17292940f3a5bd1b.jpg",
-        href: "https://pin.it/7Bhz9xAuu",
-      },
-      {
-        title: "Mustang Boss 429",
-        imageUrl: "https://i.pinimg.com/736x/a6/6c/cc/a66cccd1c925cd46cbdf0a7ce3e6d7dc.jpg",
-        href: "https://pin.it/1VIN8Y59f",
-      },
-      {
-        title: "Dodge Challenger SRT",
-        imageUrl: "https://i.pinimg.com/736x/78/cb/d0/78cbd057a574498eb97b445f46dfc3f4.jpg",
-        href: "https://pin.it/12YSoZV1s",
-      },
-      {
-        title: "Gravity Defies the Speed",
-        imageUrl: "https://i.pinimg.com/736x/49/f3/fb/49f3fb86c3fffb23b19457ad0cee999e.jpg",
-        href: "https://pin.it/2wSXtLHgO",
-      },
-    ],
-  },
-  {
-    title: "Posters",
-    pins: [
-      {
-        title: "John Wick — Baba Yaga",
-        imageUrl: "https://i.pinimg.com/736x/8e/17/ed/8e17edca42ed9fe5a3476f606462ff17.jpg",
-        href: "https://pin.it/1RjJuwWXp",
-      },
-      {
-        title: "Spider-Man poster collage",
-        imageUrl: "https://i.pinimg.com/736x/9e/3c/71/9e3c71cec47e2874a4447f26e0625474.jpg",
-        href: "https://pin.it/3OZ3UVM7d",
-      },
-    ],
-  },
-] as const;
+import { manualPinGroups } from "@/lib/manual-pinterest-pins";
 
 function PinterestManualFeed({ message }: { message: string }) {
   return (
@@ -70,12 +24,25 @@ function PinterestManualFeed({ message }: { message: string }) {
             <h3 className="mb-4 text-lg font-extrabold tracking-[-.035em]">{group.title}</h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {group.pins.map((pin) => (
-                <a key={pin.href} href={pin.href} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-[22px] border border-black/[.06] bg-[#f8f7f5] p-2.5 transition hover:-translate-y-1 hover:shadow-lg sm:rounded-[26px] sm:p-3">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#f3f1ed] sm:rounded-[19px]">
-                    <Image src={pin.imageUrl} alt={pin.title} fill unoptimized sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
+                <article key={pin.href} className="group overflow-hidden rounded-[22px] border border-black/[.06] bg-[#f8f7f5] p-2.5 transition hover:-translate-y-1 hover:shadow-lg sm:rounded-[26px] sm:p-3">
+                  <Link href={`/design/${pin.slug}`} aria-label={`Choose a format for ${pin.title}`}>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#f3f1ed] sm:rounded-[19px]">
+                      <Image src={pin.imageUrl} alt={pin.title} fill unoptimized sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
+                      <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[8px] font-bold tracking-wide backdrop-blur sm:left-3 sm:top-3 sm:text-[9px]">
+                        {pin.productType === "BOTH" ? "POSTER OR TEE" : "A4 POSTER"}
+                      </span>
+                    </div>
+                    <p className="truncate px-1 pb-1 pt-3 text-[13px] font-extrabold tracking-[-.025em] sm:text-[15px]">{pin.title}</p>
+                  </Link>
+                  <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-1">
+                    <Link href={`/design/${pin.slug}`} className="text-[10px] font-bold text-[#E60023] hover:underline sm:text-xs">
+                      Choose format <ArrowUpRight className="ml-0.5 inline h-3 w-3" />
+                    </Link>
+                    <a href={pin.href} target="_blank" rel="noopener noreferrer" className="text-[10px] font-semibold text-zinc-500 hover:underline sm:text-xs">
+                      View Pin
+                    </a>
                   </div>
-                  <p className="truncate px-1 pb-1 pt-3 text-[13px] font-extrabold tracking-[-.025em] sm:text-[15px]">{pin.title}</p>
-                </a>
+                </article>
               ))}
             </div>
           </div>

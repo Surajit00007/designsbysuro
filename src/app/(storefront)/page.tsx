@@ -5,7 +5,8 @@ import PinterestCreatedFeed from "@/components/feed/PinterestCreatedFeed";
 import CartDrawer from "@/components/cart/CartDrawer";
 import SiteFooter from "@/components/footer/SiteFooter";
 import type { CatalogProduct } from "@/lib/catalog";
-import { prisma } from "@/lib/prisma";
+import { listProducts } from "@/lib/db";
+import { env } from "@/lib/env";
 
 export const revalidate = 60;
 
@@ -18,13 +19,7 @@ export default async function StorefrontPage({ searchParams }: { searchParams: P
       : "All";
   let products: CatalogProduct[] = [];
   try {
-    const dbProducts = await prisma.product.findMany({
-      where: { isActive: true, pinterestPinId: { not: null } },
-      include: { variants: true },
-      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-      take: 24,
-    });
-    products = dbProducts as CatalogProduct[];
+    products = await listProducts({ activeOnly: true, pinterestOnly: true, limit: 24 });
   } catch (error) {
     console.error("Unable to load Pinterest-linked store products", error);
   }
@@ -34,7 +29,7 @@ export default async function StorefrontPage({ searchParams }: { searchParams: P
       <StickyNavbar />
       <main>
         <EditorialBentoHero />
-        <MasonryFeed products={products} initialFilter={initialFilter} />
+        <MasonryFeed products={products} initialFilter={initialFilter} realtimeUrl={env.NEON_REALTIME_URL} />
         <PinterestCreatedFeed />
         <section id="how-to-order" className="scroll-mt-32 bg-white px-4 py-14 sm:px-6 sm:py-20">
           <div id="how-it-works" className="mx-auto max-w-[1320px]">

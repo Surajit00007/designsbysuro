@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import { createProductWithVariants, listProducts } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
+import { createProductVariantDefinitions } from "@/lib/product-variants";
 
 const schema = z.object({
   skuCode: z.string().min(1),
   title: z.string().min(1),
   description: z.string().min(1),
-  productType: z.enum(["WALL_POSTER", "GRAPHIC_TEE"]),
+  productType: z.enum(["WALL_POSTER", "GRAPHIC_TEE", "BOTH"]),
   imageUrl: z.string().url(),
+  pinterestPinId: z.string().regex(/^\d+$/).optional(),
   printMasterKey: z.string().optional(),
   isActive: z.boolean().optional().default(true),
 });
@@ -16,7 +18,7 @@ const schema = z.object({
 export async function GET() {
   const denied = await requireAdmin();
   if (denied) return denied;
-  return NextResponse.json({ products: await prisma.product.findMany({ include: { variants: true }, orderBy: { createdAt: "desc" } }) });
+  return NextResponse.json({ products: await listProducts({ sort: "recent" }) });
 }
 
 export async function POST(request: NextRequest) {
@@ -26,25 +28,16 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) return NextResponse.json({ error: "Invalid product" }, { status: 400 });
   const data = parsed.data;
   const slug = data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-  const product = await prisma.product.create({
-    data: {
-      ...data,
-      slug,
-      tags: data.productType === "WALL_POSTER" ? ["poster", "A4"] : ["graphic", "tee"],
-      variants: {
-        create: data.productType === "WALL_POSTER"
-          ? [
-              { variantSku: `${data.skuCode}-A4-GLOSSY`, label: "Glossy 300 GSM Photopaper Print", size: "A4", finishType: "GLOSSY_300GSM", pricePaise: 9900 },
-              { variantSku: `${data.skuCode}-A4-FRAMED`, label: "With Frame", size: "A4", finishType: "FRAMED_A4", pricePaise: 18000 },
-            ]
-          : ["S", "M", "L", "XL", "XXL"].flatMap((size) => [
-              { variantSku: `${data.skuCode}-${size}-JET-BLACK`, label: "240 GSM Oversized Drop-Shoulder T-Shirt", size, colorName: "Jet Black", colorHex: "#111111", finishType: "DTF_240GSM", pricePaise: 79900 },
-              { variantSku: `${data.skuCode}-${size}-OFF-WHITE`, label: "240 GSM Oversized Drop-Shoulder T-Shirt", size, colorName: "Off-White", colorHex: "#F4F4F0", finishType: "DTF_240GSM", pricePaise: 79900 },
-              { variantSku: `${data.skuCode}-${size}-WASHED-CHARCOAL`, label: "240 GSM Oversized Drop-Shoulder T-Shirt", size, colorName: "Washed Charcoal", colorHex: "#3A3A3E", finishType: "DTF_240GSM", pricePaise: 84900 },
-            ]),
-      },
-    },
-    include: { variants: true },
+  const product = await createProductWithVariants({
+    ...data,
+    slug,
+    tags: data.productType === "WALL_POSTER"
+      ? ["poster", "A4"]
+      : data.productType === "GRAPHIC_TEE"
+        ? ["graphic", "tee"]
+        : ["poster", "A4", "graphic", "tee"],
+    variants: createProductVariantDefinitions(data.skuCode, data.productType),
   });
+  if (!product) throw new Error("Created product could not be loaded from Neon");
   return NextResponse.json({ product }, { status: 201 });
 }

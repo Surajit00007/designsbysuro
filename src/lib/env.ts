@@ -2,6 +2,13 @@ import { z } from "zod";
 
 const envSchema = z.object({
   DATABASE_URL: z.string().url().optional(),
+  NEON_AUTH_BASE_URL: z.string().url().optional(),
+  NEON_AUTH_COOKIE_SECRET: z.string().min(32).optional(),
+  NEON_AUTH_JWKS_URL: z.string().url().optional(),
+  NEON_FUNCTION_HOST_SUFFIX: z.string().optional(),
+  NEON_BRANCH_ID: z.string().optional(),
+  NEON_REALTIME_URL: z.string().url().optional(),
+  NEON_REALTIME_SECRET: z.string().optional(),
   NEXTAUTH_SECRET: z.string().optional(),
   NEXTAUTH_URL: z.string().url().optional(),
   ADMIN_EMAILS: z.string().optional().default(""),

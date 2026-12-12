@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import type { CatalogProduct } from "@/lib/catalog";
 import PinCard from "./PinCard";
 import ProductCustomizerModal from "../modal/ProductCustomizerModal";
+import LiveCatalogCount from "./LiveCatalogCount";
 
-export default function MasonryFeed({ products, initialFilter = "All" }: { products: CatalogProduct[]; initialFilter?: string }) {
+export default function MasonryFeed({ products, initialFilter = "All", realtimeUrl }: { products: CatalogProduct[]; initialFilter?: string; realtimeUrl?: string }) {
   const [filter, setFilter] = useState(initialFilter);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<CatalogProduct | null>(null);
@@ -17,7 +18,9 @@ export default function MasonryFeed({ products, initialFilter = "All" }: { produ
   }, []);
 
   const visible = useMemo(() => products.filter((product) => {
-    const matchesFilter = filter === "All" || (filter === "Wall Posters (A4)" && product.productType === "WALL_POSTER") || (filter === "Graphic Art (T-Shirts)" && product.productType === "GRAPHIC_TEE");
+    const matchesFilter = filter === "All"
+      || (filter === "Wall Posters (A4)" && (product.productType === "WALL_POSTER" || product.productType === "BOTH"))
+      || (filter === "Graphic Art (T-Shirts)" && (product.productType === "GRAPHIC_TEE" || product.productType === "BOTH"));
     const matchesQuery = !query || `${product.title} ${product.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase());
     return matchesFilter && matchesQuery;
   }), [filter, query, products]);
@@ -31,7 +34,9 @@ export default function MasonryFeed({ products, initialFilter = "All" }: { produ
             <h2 className="text-4xl font-black tracking-[-.065em] sm:text-6xl">Pick your <span className="text-zinc-400">favourite.</span></h2>
             <p className="mt-3 text-sm text-zinc-500 sm:text-base">Art for your space. Graphics for your rotation.</p>
           </div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">{visible.length} designs · made to be seen</span>
+          <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+            {realtimeUrl ? <LiveCatalogCount url={realtimeUrl} initialCount={products.length} /> : `${visible.length} designs · made to be seen`}
+          </div>
         </div>
         <div className="mb-7 flex gap-2 overflow-x-auto pb-1">
           {["All", "Wall Posters (A4)", "Graphic Art (T-Shirts)"].map((label) => (
@@ -51,7 +56,7 @@ export default function MasonryFeed({ products, initialFilter = "All" }: { produ
           </div>
         )}
       </div>
-      {selected && <ProductCustomizerModal product={selected} onClose={() => setSelected(null)} />}
+      {selected && <ProductCustomizerModal key={selected.id} product={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }

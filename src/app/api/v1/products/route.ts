@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import { listProducts } from "@/lib/db";
 
 const querySchema = z.object({
   type: z.enum(["WALL_POSTER", "GRAPHIC_TEE"]).optional(),
@@ -16,17 +16,7 @@ export async function GET(request: NextRequest) {
 
   const { type, q, sort, cursor, limit } = parsed.data;
   try {
-    const products = await prisma.product.findMany({
-      where: {
-        isActive: true,
-        ...(type ? { productType: type } : {}),
-        ...(q ? { OR: [{ title: { contains: q, mode: "insensitive" } }, { tags: { has: q } }] } : {}),
-        ...(cursor ? { id: { gt: cursor } } : {}),
-      },
-      include: { variants: true },
-      orderBy: sort === "asc" ? { title: "asc" } : sort === "desc" ? { title: "desc" } : [{ isFeatured: "desc" }, { createdAt: "desc" }],
-      take: limit + 1,
-    });
+    const products = await listProducts({ activeOnly: true, type, q, sort, cursor, limit: limit + 1 });
     const hasNext = products.length > limit;
     const page = hasNext ? products.slice(0, limit) : products;
     return NextResponse.json({ products: page, nextCursor: hasNext ? page[page.length - 1].id : null });
