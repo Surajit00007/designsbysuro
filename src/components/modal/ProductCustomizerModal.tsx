@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { X } from "lucide-react";
+import { ShoppingBag, X } from "lucide-react";
 import { useState } from "react";
 import { getProductFormats, getVariantFormat, type CatalogProduct, type ProductFormat } from "@/lib/catalog";
 import { formatInr } from "@/lib/pricing";
@@ -58,7 +58,7 @@ export default function ProductCustomizerModal({ product, onClose }: { product: 
             ) : (
               <><div className="mt-6"><p className="mb-2 text-xs font-bold uppercase">Size</p><div className="flex flex-wrap gap-2">{["S", "M", "L", "XL", "XXL"].filter((size) => formatVariants.some((option) => option.size === size)).map((size) => <button key={size} onClick={() => { const next = formatVariants.find((option) => option.size === size && option.colorName === variant.colorName) ?? formatVariants.find((option) => option.size === size); if (next) setSelectedVariantId(next.id); }} className={`h-10 w-12 rounded-full border text-sm font-bold ${variant.size === size ? "bg-[#111111] text-white" : "border-zinc-200"}`}>{size}</button>)}</div></div><div className="mt-5"><p className="mb-2 text-xs font-bold uppercase">Color</p><div className="flex gap-3">{Array.from(new Map(formatVariants.filter((option) => option.colorName && option.colorHex).map((option) => [option.colorName!, option.colorHex!])).entries()).map(([name, hex]) => <button key={name} title={name} onClick={() => { const next = formatVariants.find((option) => option.size === variant.size && option.colorName === name); if (next) setSelectedVariantId(next.id); }} className={`h-10 w-10 rounded-full border ${variant.colorName === name ? "ring-2 ring-[#111111] ring-offset-2" : "border-zinc-300"}`} style={{ backgroundColor: hex }} />)}</div></div></>
             )}
-            <div className="mt-6 flex items-center gap-3"><select value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} className="h-12 rounded-xl border border-zinc-200 px-3">{[1,2,3,4,5].map((value) => <option key={value} value={value}>{value}</option>)}</select><button onClick={addToCart} className="h-12 flex-1 rounded-full bg-[#E60023] px-5 text-sm font-bold text-white hover:bg-[#AD081B]">Add · {formatInr(variant.pricePaise * quantity)}</button></div>
+            <div className="mt-6 flex items-center gap-3"><select value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} className="h-12 rounded-xl border border-zinc-200 px-3">{[1,2,3,4,5].map((value) => <option key={value} value={value}>{value}</option>)}</select><button onClick={addToCart} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#E60023] px-5 text-sm font-bold text-white hover:bg-[#AD081B]"><ShoppingBag className="h-4 w-4" />Add to bag · {formatInr(variant.pricePaise * quantity)}</button></div>
           </div>
         </div>
       </div>

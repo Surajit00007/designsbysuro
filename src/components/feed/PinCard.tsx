@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import type { CatalogProduct } from "@/lib/catalog";
 import { formatInr } from "@/lib/pricing";
 
@@ -16,7 +16,7 @@ export default function PinCard({ product, onOpen }: { product: CatalogProduct; 
             {product.productType === "WALL_POSTER" ? "A4 wall poster" : product.productType === "GRAPHIC_TEE" ? "240 GSM oversized" : "Poster or tee"}
           </span>
           <span className="absolute bottom-2.5 right-2.5 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-[#E60023] text-white opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            <ArrowUpRight className="h-4 w-4" />
+            <ShoppingBag className="h-4 w-4" />
           </span>
         </div>
         <div className="flex items-start justify-between gap-2 px-1 pb-1 pt-3">
