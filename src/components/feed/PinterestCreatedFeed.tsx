@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import { getPinterestCreatedPins } from "@/lib/pinterest";
 import { env } from "@/lib/env";
 import { manualPinGroups } from "@/lib/manual-pinterest-pins";
@@ -25,19 +24,14 @@ function PinterestManualFeed({ message }: { message: string }) {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {group.pins.map((pin) => (
                 <article key={pin.href} className="group overflow-hidden rounded-[22px] border border-black/[.06] bg-[#f8f7f5] p-2.5 transition hover:-translate-y-1 hover:shadow-lg sm:rounded-[26px] sm:p-3">
-                  <Link href={`/design/${pin.slug}`} aria-label={`Choose a format for ${pin.title}`}>
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#f3f1ed] sm:rounded-[19px]">
-                      <Image src={pin.imageUrl} alt={pin.title} fill unoptimized sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
-                      <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[8px] font-bold tracking-wide backdrop-blur sm:left-3 sm:top-3 sm:text-[9px]">
-                        {pin.productType === "BOTH" ? "POSTER OR TEE" : "A4 POSTER"}
-                      </span>
-                    </div>
-                    <p className="truncate px-1 pb-1 pt-3 text-[13px] font-extrabold tracking-[-.025em] sm:text-[15px]">{pin.title}</p>
-                  </Link>
-                  <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-1">
-                    <Link href={`/design/${pin.slug}`} className="text-[10px] font-bold text-[#E60023] hover:underline sm:text-xs">
-                      Choose format <ArrowUpRight className="ml-0.5 inline h-3 w-3" />
-                    </Link>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#f3f1ed] sm:rounded-[19px]">
+                    <Image src={pin.imageUrl} alt={pin.title} fill unoptimized sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
+                    <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[8px] font-bold tracking-wide backdrop-blur sm:left-3 sm:top-3 sm:text-[9px]">
+                      {pin.productType === "BOTH" ? "POSTER OR TEE" : "A4 POSTER"}
+                    </span>
+                  </div>
+                  <p className="truncate px-1 pb-1 pt-3 text-[13px] font-extrabold tracking-[-.025em] sm:text-[15px]">{pin.title}</p>
+                  <div className="flex justify-end px-1 pb-1 pt-1">
                     <a href={pin.href} target="_blank" rel="noopener noreferrer" className="text-[10px] font-semibold text-zinc-500 hover:underline sm:text-xs">
                       View Pin
                     </a>
