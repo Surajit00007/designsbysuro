@@ -10,6 +10,8 @@ The app uses Neon’s native `@neondatabase/serverless` driver directly; Prisma 
 npm run db:setup
 ```
 
+For Netlify, add `DATABASE_URL` under **Site configuration → Environment variables** for runtime database access. It is intentionally not required during the build, and the connection string should not be committed to `netlify.toml`.
+
 The seed includes the manually added Pinterest designs. Designs marked “Poster + tees” can be ordered as either an A4 poster or a 240 GSM tee; poster-only designs include the poster finishes.
 
 ## Neon services

@@ -4,12 +4,18 @@ import { neon } from "@neondatabase/serverless";
 import { env } from "@/lib/env";
 import { getVariantFormat, type CatalogProduct, type CatalogProductType, type ProductFormat } from "@/lib/catalog";
 
-if (!env.DATABASE_URL) throw new Error("DATABASE_URL is required for Neon Postgres");
+let sqlClient: ReturnType<typeof neon> | undefined;
 
-const sql = neon(env.DATABASE_URL);
+function getSqlClient() {
+  if (!sqlClient) {
+    if (!env.DATABASE_URL) throw new Error("DATABASE_URL is required for Neon Postgres");
+    sqlClient = neon(env.DATABASE_URL);
+  }
+  return sqlClient;
+}
 
 export async function query<Row = Record<string, unknown>>(statement: string, params: unknown[] = []): Promise<Row[]> {
-  return await sql.query(statement, params) as Row[];
+  return await getSqlClient().query(statement, params) as Row[];
 }
 
 export type ProductVariantRow = {
@@ -205,7 +211,7 @@ export async function createProductWithVariants(input: {
     return `(${placeholders.join(", ")})`;
   });
 
-  await sql.transaction((tx) => [
+  await getSqlClient().transaction((tx) => [
     tx.query(
       `INSERT INTO "Product" (
         "id", "skuCode", "slug", "title", "description", "productType", "tags",
@@ -285,7 +291,7 @@ export async function createOrderWithItems(order: NewOrder, items: NewOrderItem[
     "unitPricePaise", "quantity", "lineTotalPaise"
   ) VALUES ${rows.join(", ")}`;
 
-  await sql.transaction((tx) => [
+  await getSqlClient().transaction((tx) => [
     tx.query(
       `INSERT INTO "Order" (
         "id", "orderNumber", "customerName", "customerPhone", "shippingAddress",
