@@ -15,7 +15,7 @@ export default function PinCard({ product, onOpen }: { product: CatalogProduct; 
           <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-wide text-[#111111] shadow-sm backdrop-blur sm:left-3 sm:top-3 sm:text-[10px]">
             {product.productType === "WALL_POSTER" ? "A4 wall poster" : product.productType === "GRAPHIC_TEE" ? "240 GSM oversized" : "Poster or tee"}
           </span>
-          <span className="absolute bottom-2.5 right-2.5 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-[#E60023] text-white opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="absolute bottom-2.5 right-2.5 grid h-9 w-9 translate-y-0 place-items-center rounded-full bg-[#E60023] text-white opacity-100 shadow-lg transition duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
             <ShoppingBag className="h-4 w-4" />
           </span>
         </div>

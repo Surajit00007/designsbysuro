@@ -252,7 +252,7 @@ export default function CheckoutPage() {
               <div className="rounded-2xl bg-[#f8f7f5] p-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-zinc-500">Pay to this UPI ID</p>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
-                  <code className="text-base font-bold">{order.upiId}</code>
+                  <code className="break-all text-sm font-bold sm:text-base">{order.upiId}</code>
                   <button type="button" onClick={copyUpiId} className="text-xs font-bold text-[#E60023] underline underline-offset-4">
                     {copied ? "Copied" : "Copy UPI ID"}
                   </button>

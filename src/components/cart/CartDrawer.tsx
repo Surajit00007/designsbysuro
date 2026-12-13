@@ -4,6 +4,7 @@ import { Check, Minus, Plus, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { calculateCartTotal, formatInr } from "@/lib/pricing";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 type CartLine = { variantId: string; title: string; spec: string; quantity: number; pricePaise: number };
 
@@ -27,6 +28,7 @@ export default function CartDrawer() {
   const toastTimer = useRef<number | null>(null);
   const cartSnapshot = useSyncExternalStore(subscribeToCart, getCartSnapshot, () => "[]");
   const lines = JSON.parse(cartSnapshot) as CartLine[];
+  useBodyScrollLock(open);
 
   useEffect(() => {
     const openHandler = () => setOpen(true);
@@ -47,6 +49,15 @@ export default function CartDrawer() {
       if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const save = (next: CartLine[]) => {
     localStorage.setItem("dbs-cart", JSON.stringify(next));
@@ -77,11 +88,14 @@ export default function CartDrawer() {
         <div className="fixed inset-0 z-[70] bg-black/40" onMouseDown={() => setOpen(false)}>
           <aside
             onMouseDown={(event) => event.stopPropagation()}
-            className="ml-auto flex h-full w-full max-w-md flex-col bg-white p-5 shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cart-drawer-title"
+            className="ml-auto flex h-full w-full max-w-md flex-col bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl sm:p-5 sm:pb-5"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-[var(--font-space-grotesk)] text-xl font-bold">Your Cart</h2>
-              <button onClick={() => setOpen(false)} aria-label="Close cart"><X /></button>
+              <h2 id="cart-drawer-title" className="font-[var(--font-space-grotesk)] text-xl font-bold">Your Cart</h2>
+              <button onClick={() => setOpen(false)} aria-label="Close cart" className="grid h-11 w-11 place-items-center rounded-full hover:bg-zinc-100"><X /></button>
             </div>
             <div className="mt-5">
               <div className="mb-2 flex justify-between text-xs">
@@ -92,18 +106,18 @@ export default function CartDrawer() {
                 <div className="h-full rounded-full bg-[#E60023]" style={{ width: `${progress}%` }} />
               </div>
             </div>
-            <div className="flex-1 overflow-y-auto py-5">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-5">
               {lines.length === 0 ? (
                 <p className="text-sm text-zinc-500">Your cart is empty.</p>
               ) : (
                 lines.map((line) => (
-                  <div key={line.variantId} className="mb-4 flex items-center justify-between border-b border-zinc-100 pb-4">
-                    <div>
-                      <strong className="text-sm">{line.title}</strong>
-                      <p className="text-xs text-zinc-500">{line.spec}</p>
+                  <div key={line.variantId} className="mb-4 flex items-center justify-between gap-2 border-b border-zinc-100 pb-4">
+                    <div className="min-w-0 flex-1">
+                      <strong className="block break-words text-sm">{line.title}</strong>
+                      <p className="break-words text-xs text-zinc-500">{line.spec}</p>
                       <p className="mt-1 font-mono text-sm">{formatInr(line.pricePaise)}</p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                       <button
                         onClick={() => save(lines.map((value) =>
                           value.variantId === line.variantId

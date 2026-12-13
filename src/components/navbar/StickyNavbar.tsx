@@ -60,6 +60,10 @@ export default function StickyNavbar() {
             <Link key={label} href={href} className="shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-zinc-600 hover:bg-black/[.05]">{label}</Link>
           ))}
         </nav>
+        <label className="relative block px-3 pb-3 md:hidden">
+          <Search className="absolute left-6 top-5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+          <input onInput={(event) => window.dispatchEvent(new CustomEvent("catalog-search", { detail: event.currentTarget.value }))} placeholder="Find your next favourite" className="h-10 w-full rounded-full border border-black/[.06] bg-white/70 pl-10 pr-4 text-xs outline-none transition focus:border-black/20 focus:bg-white focus:ring-4 focus:ring-black/[.04]" />
+        </label>
       </div>
     </header>
   );

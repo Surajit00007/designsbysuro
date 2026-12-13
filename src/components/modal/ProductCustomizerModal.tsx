@@ -2,13 +2,24 @@
 
 import Image from "next/image";
 import { ShoppingBag, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getProductFormats, getVariantFormat, type CatalogProduct, type ProductFormat } from "@/lib/catalog";
 import { formatInr } from "@/lib/pricing";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export default function ProductCustomizerModal({ product, onClose }: { product: CatalogProduct; onClose: () => void }) {
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0].id);
   const [quantity, setQuantity] = useState(1);
+  useBodyScrollLock(true);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   const formats = getProductFormats(product);
   const selectedVariant = product.variants.find((option) => option.id === selectedVariantId) ?? product.variants[0];
   const selectedFormat = getVariantFormat(selectedVariant.format, product.productType) ?? "WALL_POSTER";
@@ -37,7 +48,7 @@ export default function ProductCustomizerModal({ product, onClose }: { product: 
   return (
     <div className="product-modal-backdrop fixed inset-0 z-[60] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
       <div className="product-modal-sheet flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[26px] bg-white shadow-2xl sm:max-h-[min(88dvh,760px)] sm:rounded-[26px] md:grid md:grid-cols-[.9fr_1.1fr]">
-        <div className="relative h-[clamp(150px,25svh,240px)] shrink-0 bg-[#F7F7F7] md:h-auto md:min-h-[560px]">
+        <div className="relative h-[clamp(130px,25svh,240px)] shrink-0 bg-[#F7F7F7] md:h-auto md:min-h-[560px]">
           <Image src={product.imageUrl} alt={product.title} fill unoptimized className="object-cover" />
           <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-700 shadow-sm backdrop-blur">{product.skuCode}</span>
           <button onClick={onClose} aria-label="Close product options" className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/95 text-zinc-800 shadow-md transition hover:bg-white active:scale-95">
