@@ -40,7 +40,6 @@ export default function StickyNavbar() {
               ["How to order", "/#how-to-order"],
               ["About us", "/about"],
               ["Terms & Conditions", "/terms"],
-              ["Privacy Policy", "/privacy-policy"],
             ].map(([label, href], index) => (
               <Link key={label} href={href} className={`whitespace-nowrap rounded-full px-4 py-2 text-[12px] font-bold transition-colors hover:bg-white ${index === 0 ? "bg-white shadow-sm" : "text-zinc-600"}`}>{label}</Link>
             ))}
@@ -57,7 +56,7 @@ export default function StickyNavbar() {
           </div>
         </div>
         <nav aria-label="Mobile navigation" className="flex items-center gap-1 overflow-x-auto border-t border-black/[.05] px-3 py-2 lg:hidden">
-          {[["Shop", "/#the-feed"], ["How to order", "/#how-to-order"], ["About us", "/about"], ["Terms & Conditions", "/terms"], ["Privacy Policy", "/privacy-policy"]].map(([label, href]) => (
+          {[["Shop", "/#the-feed"], ["How to order", "/#how-to-order"], ["About us", "/about"], ["Terms & Conditions", "/terms"]].map(([label, href]) => (
             <Link key={label} href={href} className="shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold text-zinc-600 hover:bg-black/[.05]">{label}</Link>
           ))}
         </nav>
