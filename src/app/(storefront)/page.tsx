@@ -52,7 +52,7 @@ export default async function StorefrontPage({ searchParams }: { searchParams: P
               ))}
             </div>
             <div className="mt-4 flex flex-col justify-between gap-4 rounded-[22px] bg-[#111111] px-6 py-5 text-white sm:flex-row sm:items-center sm:px-8">
-              <p className="text-sm text-white/75">Shipping is ₹59 under ₹499. Spend ₹499 or more and it’s on us.</p>
+              <p className="text-sm text-white/75">Shipping is INR 59 under INR 499. Spend INR 499 or more and it’s on us.</p>
               <a href="/terms" className="shrink-0 text-xs font-bold underline decoration-white/40 underline-offset-4 hover:decoration-white">Read the details</a>
             </div>
           </div>

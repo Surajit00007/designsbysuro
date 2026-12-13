@@ -18,7 +18,7 @@ const terms = [
   },
   {
     title: "Shipping",
-    body: "A zero subtotal has no shipping charge. For an order below ₹499, shipping is ₹59; shipping is free when the merchandise subtotal is ₹499 or more. The final amount is calculated from the items and quantities in your order. Delivery timelines can vary by destination and carrier.",
+    body: "A zero subtotal has no shipping charge. For an order below INR 499, shipping is INR 59; shipping is free when the merchandise subtotal is INR 499 or more. The final amount is calculated from the items and quantities in your order. Delivery timelines can vary by destination and carrier.",
   },
   {
     title: "Order confirmation & changes",

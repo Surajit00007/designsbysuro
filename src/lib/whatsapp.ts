@@ -14,7 +14,7 @@ export function formatWhatsAppOrder(orderNumber: string, customerName: string, l
     "",
     ...lines,
     "",
-    `Total: ₹${(totalPaise / 100).toFixed(0)}`,
+    `Total: ${formatInr(totalPaise)}`,
   ].join("\n");
 }
 

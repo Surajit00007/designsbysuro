@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   calculateCartTotal,
   calculateShipping,
+  formatInr,
   POSTER_GLOSSY_PAISE,
   POSTER_FRAMED_PAISE,
   TEE_CHARCOAL_PAISE,
@@ -28,5 +29,10 @@ test("cart total combines subtotal and shipping", () => {
     subtotalPaise: 9900,
     shippingPaise: 5900,
     totalPaise: 15800,
+  });
+
+  test("prices use a readable INR label and Indian digit grouping", () => {
+    assert.equal(formatInr(9900), "INR 99");
+    assert.equal(formatInr(123456), "INR 1,234.56");
   });
 });

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { buildOrderItems, createOrderWithItems, getNextOrderNumber, getVariantsWithProducts } from "@/lib/db";
 import { env } from "@/lib/env";
-import { calculateCartTotal } from "@/lib/pricing";
+import { calculateCartTotal, formatInr } from "@/lib/pricing";
 import { buildWhatsAppUrl, formatWhatsAppOrder } from "@/lib/whatsapp";
 import { limitByIp } from "@/lib/redis";
 
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
 
   const lines = parsed.data.items.map((item) => {
     const variant = variants.find((value) => value.id === item.variantId)!;
-    return `${item.quantity}x ${variant.productTitle} — ${variant.label} — ₹${variant.pricePaise / 100}`;
+    return `${item.quantity}x ${variant.productTitle} — ${variant.label} — ${formatInr(variant.pricePaise)}`;
   });
   const messagePreview = formatWhatsAppOrder(orderNumber, parsed.data.customerName, lines, totals.totalPaise);
   const whatsappUrl = buildWhatsAppUrl(orderNumber, env.DEFAULT_WHATSAPP_NUMBER, messagePreview);

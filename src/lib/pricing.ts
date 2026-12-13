@@ -13,7 +13,7 @@ export type ShippingInput = {
 };
 
 export function formatInr(paise: number): string {
-  return `₹${(paise / 100).toLocaleString("en-IN", {
+  return `INR ${(paise / 100).toLocaleString("en-IN", {
     maximumFractionDigits: paise % 100 === 0 ? 0 : 2,
   })}`;
 }

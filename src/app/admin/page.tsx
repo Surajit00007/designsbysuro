@@ -1,4 +1,5 @@
 import { query } from "@/lib/db";
+import { formatInr } from "@/lib/pricing";
 
 export default async function AdminOverview() {
   let revenue = 0;
@@ -19,7 +20,7 @@ export default async function AdminOverview() {
   }
   return (
     <div><h1 className="font-[var(--font-space-grotesk)] text-3xl font-bold">Analytics</h1><div className="mt-8 grid gap-4 md:grid-cols-3">{[
-      ["Revenue", `₹${(revenue / 100).toFixed(0)}`],
+      ["Revenue", formatInr(revenue)],
       ["Paid Orders", String(paidOrders)],
       ["Products", String(productCount)],
     ].map(([label, value]) => <div key={label} className="rounded-2xl bg-white p-6"><p className="text-sm text-zinc-500">{label}</p><strong className="mt-2 block font-mono text-2xl">{value}</strong></div>)}</div></div>
