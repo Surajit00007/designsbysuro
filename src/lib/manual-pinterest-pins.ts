@@ -77,6 +77,15 @@ export const posterOnlyPins: ManualPinterestPin[] = [
     skuCode: "SU-PIN-793478028150493289",
     productType: "WALL_POSTER",
   },
+  {
+    title: "Porsche 911 Carrera Wall Poster Design",
+    slug: "porsche-911-carrera-wall-poster-design",
+    imageUrl: "https://i.pinimg.com/736x/ec/86/27/ec86275a78f876656ea989e49b93604e.jpg",
+    href: "https://pin.it/4uSky6vIO",
+    pinterestPinId: "793478028151308442",
+    skuCode: "SU-PIN-793478028151308442",
+    productType: "WALL_POSTER",
+  },
 ];
 
 export const manualPinGroups = [
