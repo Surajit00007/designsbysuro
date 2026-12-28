@@ -86,6 +86,15 @@ export const posterOnlyPins: ManualPinterestPin[] = [
     skuCode: "SU-PIN-793478028151308442",
     productType: "WALL_POSTER",
   },
+  {
+    title: "Porsche 911 Carrera | Cinematic Car Poster",
+    slug: "porsche-911-carrera-cinematic-car-poster",
+    imageUrl: "https://i.pinimg.com/736x/45/13/f7/4513f71f25c71ccad34e976adc8314ae.jpg",
+    href: "https://pin.it/1VflNK8cw",
+    pinterestPinId: "793478028151308624",
+    skuCode: "SU-PIN-793478028151308624",
+    productType: "WALL_POSTER",
+  },
 ];
 
 export const manualPinGroups = [
